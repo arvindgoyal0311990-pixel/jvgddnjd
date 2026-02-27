@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Security Warning - Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Leave Site Popup -->
+    <div id="leavePopup" class="leave-overlay" onclick="playAudio()">
+        <div class="leave-dialog">
+            <h3>Leave this site?</h3>
+            <p>Are you sure you want to leave this page?</p>
+
+            <div class="leave-actions">
+                <button class="btn-leave" onclick="leaveSite()">Leave</button>
+                <button class="btn-cancel" onclick="closeLeavePopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" onclick="playAudio()">
+        <div class="window">
+            <div class="titlebar">
+                <div class="title-left">
+                    🛡
+                    <span>Windows Defender Security Center</span>
+                </div>
+                <div class="title-controls">
+                    <span class="close" onclick="closePopup()"></span>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="red-info">
+                    <div>Address IP: 96.245.42.8 &nbsp; 9/27/2023, 11:10:42 AM</div>
+                    <div>Location: Philadelphia, United States</div>
+                    <div>ISP: Verizon Business</div>
+                </div>
+
+                <img class="file_transfer" src="file-trans.gif">
+
+                <div class="message">
+                    Access to this PC has been blocked for security reasons.
+                </div>
+
+                <div class="support">
+                    Call Windows Support:
+                    <span class="phone">Call Us Directly</span>
+                </div>
+
+                <div class="buttons">
+                    <img src="microsoft.png" alt="Microsoft Logo" class="win_logo">Windows
+                    <button class="btn-secondary">Allow</button>
+                    <button class="btn-primary">Get Denial</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <h3>
+                <img src="microsoft.png" alt="Microsoft Logo" class="ms-logo">
+                Windows_security Dial Windows Support :
+                <b>Call Us Directly at </b>
+            </h3>
+            <div class="scrolling-text">
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio file -->
+    <audio id="alertSound" src="alert.mp3"></audio>
+
+    <script>
+        function closePopup() {
+            document.querySelector(".overlay").style.display = "none";
+        }
+
+        function playAudio() {
+            const audio = document.getElementById("alertSound");
+            audio.play();
+        }
+
+        function showLeavePopup() {
+            document.getElementById("leavePopup").style.display = "flex";
+        }
+
+        function closeLeavePopup() {
+            document.getElementById("leavePopup").style.display = "none";
+        }
+
+        // function leaveSite() {
+        //     window.location.href = "#"; 
+        // }
+        document.addEventListener("DOMContentLoaded", function () {
+            setTimeout(function () {
+                showLeavePopup();
+            }, 1000);
+        });
+    </script>
+
+</body>
+
+</html>
